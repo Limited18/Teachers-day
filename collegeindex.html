@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teachers' Day Invitation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .invitation {
+      width: 800px;
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+      padding: 0;
+      border-radius: 25px;
+      box-shadow: 
+        0 25px 50px rgba(0,0,0,0.15),
+        0 0 0 1px rgba(255,255,255,0.5);
+      position: relative;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+
+    /* Animated gradient border effect */
+    .invitation::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 25px;
+      padding: 2px;
+      background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ffecd2);
+      background-size: 300% 300%;
+      animation: gradientShift 6s ease infinite;
+      z-index: -1;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Decorative elements */
+    .invitation::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255, 107, 107, 0.1) 0%, transparent 70%);
+      top: -50px;
+      right: -50px;
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .decorative-left {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(78, 205, 196, 0.15) 0%, transparent 70%);
+      bottom: -30px;
+      left: -30px;
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      padding: 50px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #667eea 100%);
+      border-radius: 20px;
+      color: white;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+      margin: -50px -50px 30px -50px;
+    }
+
+    .header img {
+      width: 80px;
+      height: auto;
+      margin-bottom: 15px;
+      filter: brightness(0) invert(1);
+    }
+
+    .college-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .dept-name {
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+      text-shadow: 0 1px 5px rgba(0,0,0,0.2);
+    }
+
+    .title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 800;
+      margin: 30px 0 15px;
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .subtitle {
+      text-align: center;
+      font-style: italic;
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 25px;
+      font-weight: 500;
+    }
+
+    .quote {
+      text-align: center;
+      font-style: italic;
+      margin: 25px auto;
+      padding: 25px 30px;
+      max-width: 650px;
+      font-size: 17px;
+      color: #fff;
+      background: linear-gradient(135deg, #ff9a56, #ff6b6b, #4ecdc4);
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote::before {
+      content: '"';
+      font-size: 60px;
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      opacity: 0.3;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .quote::after {
+      content: '"';
+      font-size: 60px;
+      position: absolute;
+      bottom: -35px;
+      right: 20px;
+      opacity: 0.3;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .body-text {
+      font-size: 16px;
+      line-height: 1.8;
+      text-align: justify;
+      margin: 30px 0;
+      color: #444;
+      font-weight: 400;
+    }
+
+    .details {
+      margin: 35px 0;
+      background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 
+        0 10px 25px rgba(0,0,0,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.6);
+      position: relative;
+    }
+
+    .details::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+      border-radius: 20px 20px 0 0;
+    }
+
+    .details h3 {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #333;
+      position: relative;
+    }
+
+    .details h3::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+      border-radius: 2px;
+    }
+
+    .details p {
+      margin: 12px 0;
+      font-size: 16px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .details p b {
+      color: #667eea;
+      font-weight: 700;
+    }
+
+    .signatures {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      gap: 30px;
+    }
+
+    .sign-box {
+      text-align: center;
+      width: 45%;
+      padding: 25px 20px;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(252, 182, 159, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sign-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ff9a56, #ff6b6b);
+    }
+
+    .sign-box .name {
+      font-weight: 700;
+      font-size: 18px;
+      margin: 15px 0 8px;
+      color: #667eea;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .sign-box .role {
+      font-size: 14px;
+      color: #666;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .contact {
+      margin-top: 40px;
+      font-size: 14px;
+      border-top: 2px solid transparent;
+      border-image: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1) 1;
+      padding-top: 20px;
+      text-align: center;
+      color: #555;
+      background: linear-gradient(135deg, #f7f9fc 0%, #eef2f7 100%);
+      padding: 20px;
+      border-radius: 15px;
+      margin: 40px -20px -50px -20px;
+      font-weight: 500;
+    }
+
+    .contact b {
+      color: #667eea;
+      font-weight: 700;
+    }
+
+    /* Floating animation for decorative elements */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    .quote {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .details {
+      animation: float 8s ease-in-out infinite;
+    }
+
+    @media print {
+      body {
+        background: none;
+      }
+      .invitation {
+        box-shadow: none;
+        animation: none;
+      }
+      .quote, .details {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .invitation {
+        width: 95%;
+        margin: 10px;
+      }
+      .content {
+        padding: 30px 25px;
+      }
+      .header {
+        margin: -30px -25px 20px -25px;
+        padding: 25px;
+      }
+      .signatures {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .sign-box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="invitation">
+    <div class="decorative-left"></div>
+    <div class="content">
+      <div class="header">
+        <img src="logo.jpg" alt="Sandip Foundation Logo">
+        <div class="college-name">Sandip Institute of Management and Engineering</div>
+        <div class="dept-name">Department of Computer Engineering</div>
+      </div>
+
+      <div class="title">Teachers' Day Celebration</div>
+      <div class="subtitle">Celebrating Excellence in Education & Honoring Our Guiding Stars</div>
+
+      <div class="quote">
+        "A teacher affects eternity; they can never tell where their influence stops." – Henry Adams
+      </div>
+
+      <div class="body-text">
+        We are honored to extend our heartfelt invitation to you for our prestigious Teachers' Day celebration.
+        This distinguished event is organized to recognize and celebrate the extraordinary dedication, wisdom,
+        and transformative impact of our esteemed faculty members who continue to shape brilliant minds and inspire excellence.
+      </div>
+
+      <div class="details">
+        <h3>Event Details</h3>
+        <p><b>Date:</b> Wednesday, 4th September 2025</p>
+        <p><b>Time:</b> 11:00 AM – 1:00 PM</p>
+        <p><b>Venue:</b> SIEM Computer Department Seminar Hall</p>
+        <p><b>Organized By:</b> Computer Engineering Department (CESA Team)</p>
+      </div>
+
+      <div class="body-text">
+        Your esteemed presence will be the greatest honor for our celebration. Join us for an afternoon filled with gratitude,
+        recognition, and meaningful moments as we pay tribute to the pillars of our educational excellence.
+      </div>
+
+      <div class="signatures">
+        <div class="sign-box">
+          <div class="role">Event Coordination</div>
+          <div class="name">CESA Team</div>
+          <div class="role">Computer Engineering Students Association</div>
+        </div>
+        <div class="sign-box">
+          <div class="role">Respectfully Yours,</div>
+          <div class="name">Dr. Kamini Nalavade</div>
+          <div class="role">Head of Computer Department</div>
+        </div>
+      </div>
+
+      <div class="contact">
+        <b>For any queries, please contact:</b><br>
+        Computer Department Office | Sandip Institute of Management and Engineering<br>
+        Phone: +91-8237988629 / +91-9028563341 / +91-8275357704<br>
+        Event Coordination: CESA Team | Dr. Kamini Nalavade (HOD)
+      </div>
+    </div>
+  </div>
+</body>
+</html>
